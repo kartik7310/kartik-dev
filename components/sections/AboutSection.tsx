@@ -115,35 +115,13 @@ export function AboutSection() {
                   I enjoy solving complex engineering problems and building software that is secure, performant, maintainable, and user-friendly. Whether it&apos;s designing a real-time WebSocket system, optimizing database queries with Redis caching, or building a clean React UI with smooth animations — I care deeply about quality.
                 </p>
                 <p className="text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                  I&apos;m currently pursuing my BCA at Maa Shakumbari University (2023–2026) and have experience as a Full Stack Developer Intern at AreKiv Global, where I built production REST APIs, booking systems, and Razorpay integrations.
+                  recenlty completed  BCA from  Maa Shakumbari University (2023–2026) and have experience as a Full Stack Developer Intern at AreKiv Global, where I built production REST APIs, booking systems, and Razorpay integrations.
                 </p>
               </div>
 
               {/* Current focus tags */}
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-tertiary)" }}>
-                  Currently focused on
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {["Node.js", "PostgreSQL", "Redis", "Docker", "AWS", "Next.js 15", "Real-time systems"].map((tag) => (
-                    <span key={tag} className="tech-badge">{tag}</span>
-                  ))}
-                </div>
-              </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-2">
-                {[
-                  { value: "9+", label: "Projects Built" },
-                  { value: "4mo", label: "Internship" },
-                  { value: "15+", label: "Technologies" },
-                ].map(({ value, label }) => (
-                  <div key={label} className="text-center p-4 rounded-2xl card-glass">
-                    <div className="font-display text-2xl font-bold text-gradient mb-1">{value}</div>
-                    <div className="text-xs" style={{ color: "var(--text-tertiary)" }}>{label}</div>
-                  </div>
-                ))}
-              </div>
+
             </div>
           </ScrollReveal>
         </div>
