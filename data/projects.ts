@@ -60,54 +60,73 @@ export const projects: Project[] = [
     slug: "connexto",
     title: "Connexto — Real-Time Communication Platform",
     description:
-      "A real-time, subscription-based communication platform enabling users to connect, chat, and interact through feeds and blogs with role-based access.",
+      "A full-stack professional networking platform where users can build connections, chat in real time, publish blogs, and unlock premium features through subscription-based memberships.",
+
     fullDescription: [
-      "Designed and developed a real-time, event-driven communication platform allowing authenticated users to connect, chat, publish blogs, and interact through dynamic feeds.",
-      "Implemented WebSocket-based real-time features using Socket.io, including one-to-one chat, live online/offline user presence tracking, typing indicators, and instant updates without page refresh.",
-      "Built real-time in-app notification systems enabling users to receive immediate alerts for messages, interactions, and platform activities.",
-      "Built a scalable backend using Node.js and Express with a well-structured REST API architecture.",
-      "Optimized API performance using Redis caching, MongoDB indexing, and rate limiting, significantly reducing response latency and improving throughput under concurrent load.",
-      "Integrated secure authentication using JWT and Google OAuth with protected routes and role-based access control (RBAC).",
-      "Implemented subscription-based feature gating using Stripe, enabling Free and Premium user plans with controlled access to advanced features.",
-      "Containerized the application using Docker and deployed on AWS with focus on scalability, reliability, and maintainability.",
-      "Followed clean architecture principles, separating concerns across controllers, services, workers, and background jobs.",
+      "Designed and developed a full-stack professional networking platform inspired by modern social platforms, enabling users to connect, communicate, and share knowledge through blogs.",
+
+      "Implemented secure authentication using Email/Password, Google OAuth, JWT Authentication, Refresh Tokens, Email Verification, Forgot Password, Reset Password, and protected routes.",
+
+      "Built a complete connection management system including sending, accepting, rejecting, cancelling connection requests, and managing professional relationships.",
+
+      "Developed real-time one-to-one messaging using Socket.io with online/offline presence, typing indicators, seen receipts, instant message delivery, and real-time in-app notifications.",
+
+      "Created a personalized feed that recommends users based on connection status with a responsive swipeable carousel optimized for desktop and mobile.",
+
+      "Built a public user profile system featuring profile photo, cover image, bio, profession, location, social links, connection statistics, and published blogs.",
+
+      "Implemented a blogging platform with rich content publishing, image uploads, blog management, author profiles, and public blog discovery.",
+
+      "Integrated a Premium Membership system with subscription-based feature access, premium badges, membership expiration handling, and role-based feature gating.",
+
+      "Developed Premium Email Notifications where active premium users receive email updates whenever one of their accepted connections publishes a new blog, creating a personalized professional newsletter experience.",
+
+      "Built secure image upload and optimization using ImageKit with server-side validation and optimized media delivery.",
+
+      "Designed a modular backend architecture using Node.js, Express, MongoDB, and Mongoose following clean separation of controllers, services, middleware, routes, and utilities.",
+
+      "Implemented security best practices including JWT authentication, password hashing with bcrypt, request validation, rate limiting, CORS, Helmet, and centralized error handling.",
+
+      "Focused on responsive UI, accessibility, reusable React components, modern UX principles, and scalable project architecture."
     ],
     tech: [
       "React",
-      "Tailwind CSS",
       "Node.js",
-      "Express",
+
       "MongoDB",
-      "Aggregation Pipeline",
       "Redis",
       "Socket.io",
       "Stripe",
+      "Express",
+      "Docker",
+      "Tailwind CSS",
+      "S3",
+      "CloudFront",
+
       "Google OAuth",
+      "SSL/TLS",
+      "AWS",
+      "Aggregation Pipeline",
+
+
       "JWT",
       "Email Verification",
       "ImageKit",
       "CI/CD",
-      "Docker",
-      "S3",
-      "CloudFront",
-      "SSL/TLS",
-      "AWS",
+
     ],
     images: [
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-03%20173152.png?updatedAt=1767976104221",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20213501.png?updatedAt=1767976104670",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20213532.png?updatedAt=1767976104609",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20213755.png?updatedAt=1767976104574",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20213923.png?updatedAt=1767976104597",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214809.png?updatedAt=1767976104074",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214935.png?updatedAt=1767976104167",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214051.png?updatedAt=1767976104128",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20172358.png",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20172950.png",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20172522.png",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20174558.png",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20172631.png",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20174804.png",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-07-08%20172843.png",
       "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214122.png?updatedAt=1767976104242",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214208.png?updatedAt=1767976104203",
       "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214610.png?updatedAt=1767976104156",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214712.png?updatedAt=1767976104206",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20220540.png",
-      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-03%20173009.png?updatedAt=1767976104572",
+      "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214712.png?updatedAt=1767976104206"
+
     ],
     link: "https://connexto.site",
     github: "https://github.com/kartik7310/Connexto",
@@ -115,14 +134,15 @@ export const projects: Project[] = [
     category: "fullstack",
     status: "live",
     challenges: [
-      "Managing WebSocket connections at scale with proper cleanup to prevent memory leaks",
-      "Designing Redis cache invalidation strategies for real-time social feeds",
-      "Implementing Stripe webhook idempotency to prevent duplicate subscription upgrades",
+      "Implementing reliable real-time communication with Socket.io while maintaining consistent user presence across multiple browser tabs.",
+      "Designing a scalable connection system supporting requests, acceptance, rejection, and real-time updates.",
+      "Building premium-only business logic such as membership validation, feature gating, and blog email notifications without introducing unnecessary complexity."
     ],
+
     lessonsLearned: [
-      "Event-driven architectures require strict event naming conventions to stay maintainable",
-      "Redis pub/sub significantly reduces database pressure for presence tracking",
-      "Docker multi-stage builds cut production image size by over 60%",
+      "Real-time applications require careful socket lifecycle management and event synchronization.",
+      "Separating business logic into reusable service layers makes features easier to maintain and extend.",
+      "Consistent authorization and membership validation across the application prevents security and business logic inconsistencies."
     ],
     architecture:
       "React SPA frontend, Node.js/Express REST API backend, MongoDB for document storage with Aggregation Pipelines, Redis for caching and pub/sub, Socket.io for WebSocket layer, Stripe for payments, AWS S3 + CloudFront for media delivery.",
@@ -141,6 +161,13 @@ export const projects: Project[] = [
       "Developed a secure authentication system using JWT with both access and refresh tokens stored in HttpOnly cookies — protecting routes and enforcing role-based access at both the API and UI level.",
       "Built the backend with Node.js, Express, and TypeScript using Prisma ORM over PostgreSQL — clean, type-safe architecture with well-structured controllers, services, and data access layers.",
       "Crafted a premium UI with a modern Indigo/Slate design system, glassmorphism effects, and smooth animations using Framer Motion — delivering a polished, agency-grade product experience.",
+      "Implemented automated scheduled jobs using Cron to manage membership expiration, remove expired premium benefits, and keep subscription status synchronized across the platform.",
+
+      "Developed a premium newsletter system where active Premium users automatically receive email notifications whenever one of their accepted connections publishes a new blog.",
+
+      "Built asynchronous email workflows using the Brevo Email API for account verification, password reset, connection request notifications, and premium blog update newsletters.",
+
+      "Implemented business-rule based feature gating ensuring only users with active Premium memberships receive exclusive newsletter emails and premium functionality."
     ],
     tech: [
       "React",
