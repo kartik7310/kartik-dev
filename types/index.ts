@@ -84,3 +84,16 @@ export interface NavItem {
   href: string;
   sectionId: string;
 }
+
+export interface Certification {
+  id: number;
+  title: string;
+  provider: string;
+  logo: string;
+  issued: string;
+  credentialId?: string;
+  credentialUrl: string;
+  skills: string[];
+  featured?: boolean;
+}
+
