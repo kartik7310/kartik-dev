@@ -1,17 +1,6 @@
 import type { Achievement } from "@/types";
 
 export const achievements: Achievement[] = [
-
-  {
-    id: 2,
-    slug: "arekiv-internship",
-    title: "Full Stack Developer Intern — AreKiv Global",
-    description:
-      "Completed a professional internship at AreKiv Global (Jan 2026 – Apr 2026), contributing to production-grade applications with REST APIs, Razorpay payment integration, and RBAC authentication systems.",
-    category: "award",
-    date: "Apr 2026",
-    icon: "Briefcase",
-  },
   {
     id: 3,
     slug: "voicesaathi-deploy",
@@ -24,6 +13,16 @@ export const achievements: Achievement[] = [
     icon: "Rocket",
   },
   {
+    id: 2,
+    slug: "arekiv-internship",
+    title: "Full Stack Developer Intern — AreKiv Global",
+    description:
+      "Completed a professional internship at AreKiv Global (Jan 2026 – Apr 2026), contributing to production-grade applications with REST APIs, Razorpay payment integration, and RBAC authentication systems.",
+    category: "award",
+    date: "Apr 2026",
+    icon: "Briefcase",
+  },
+  {
     id: 4,
     slug: "connexto-production",
     title: "Connexto — Production Launch at connexto.site",
@@ -33,6 +32,16 @@ export const achievements: Achievement[] = [
     date: "Jan 2026",
     link: "https://connexto.site",
     icon: "Globe",
+  },
+  {
+    id: 8,
+    slug: "bca-degree",
+    title: "BCA — Bachelor of Computer Applications",
+    description:
+      "Pursuing Bachelor of Computer Applications at Maa Shakumbari University (2023–2026), building strong fundamentals in computer science, software engineering, databases, and system design.",
+    category: "certification",
+    date: "2026",
+    icon: "GraduationCap",
   },
   {
     id: 5,
@@ -60,15 +69,5 @@ export const achievements: Achievement[] = [
       "Designed and implemented a full microservices architecture with RabbitMQ for inter-service messaging, Redis caching, and Docker containerization for the BlogVerse AI-powered blogging platform.",
     category: "award",
     icon: "Network",
-  },
-  {
-    id: 8,
-    slug: "bca-degree",
-    title: "BCA — Bachelor of Computer Applications",
-    description:
-      "Pursuing Bachelor of Computer Applications at Maa Shakumbari University (2023–2026), building strong fundamentals in computer science, software engineering, databases, and system design.",
-    category: "certification",
-    date: "2026",
-    icon: "GraduationCap",
   },
 ];
