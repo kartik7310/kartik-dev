@@ -8,8 +8,31 @@ export const certifications: Certification[] = [
     logo: "Simplilearn",
     issued: "July 2026",
     credentialId: "10430239",
-    credentialUrl: "#",
+    credentialUrl: "/Generativeai_certificate.png",
+    image: "/Generativeai_certificate.png",
     skills: ["Generative AI", "Large Language Models (LLM)", "Prompt Engineering"],
+    featured: true,
+  },
+  {
+    id: 6,
+    title: "Agentic AI",
+    provider: "Oracle Foundation",
+    logo: "Oracle",
+    issued: "2026",
+    credentialUrl: "/oracal_foundation_agenticAi_certificate.jpg",
+    image: "/oracal_foundation_agenticAi_certificate.jpg",
+    skills: ["Agentic AI", "AI Agents", "Oracle"],
+    featured: true,
+  },
+  {
+    id: 7,
+    title: "College Hackathon Winner",
+    provider: "College",
+    logo: "Hackathon",
+    issued: "2026",
+    credentialUrl: "/college_hackthon_certifiacate.png",
+    image: "/college_hackthon_certifiacate.png",
+    skills: ["Problem Solving", "Teamwork", "Hackathon", "Innovation"],
     featured: true,
   },
   {
@@ -70,7 +93,6 @@ export const certifications: Certification[] = [
       "API Development",
     ],
   },
-
   {
     id: 4,
     title: "Namaste JavaScript",
@@ -80,5 +102,4 @@ export const certifications: Certification[] = [
     credentialUrl: "#",
     skills: ["JavaScript", "Closures", "Event Loop", "Async JavaScript"],
   },
-
 ];

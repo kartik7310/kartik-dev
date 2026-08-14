@@ -358,6 +358,7 @@ export const projects: Project[] = [
     ],
     link: "https://knowledge-base-blue.vercel.app",
     github: "https://github.com/kartik7310/KnowledgeBase",
+    featured: true,
     category: "ai",
     status: "live",
     challenges: [

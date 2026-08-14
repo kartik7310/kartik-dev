@@ -54,6 +54,20 @@ function ProviderBadge({ provider, logo }: { provider: string; logo: string }) {
           border: "rgba(16,185,129,0.25)",
           icon: Building2,
         };
+      case "oracle":
+        return {
+          bg: "rgba(220,38,38,0.12)",
+          text: "#f87171",
+          border: "rgba(220,38,38,0.25)",
+          icon: Building2,
+        };
+      case "hackathon":
+        return {
+          bg: "rgba(236,72,153,0.12)",
+          text: "#f472b6",
+          border: "rgba(236,72,153,0.25)",
+          icon: Award,
+        };
       default:
         return {
           bg: "rgba(99,102,241,0.12)",
@@ -129,14 +143,14 @@ export function CertificationsSection() {
           </div>
         </ScrollReveal>
 
-        {/* Responsive Grid: 1 col mobile, 2 col tablet, 3 col desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Responsive Grid: 1 col mobile, 2 col tablet, 3/4 col desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {certifications.map((cert, i) => (
             <ScrollReveal key={cert.id} delay={i * 0.1}>
               <motion.div
                 whileHover={{ y: -6 }}
                 className={cn(
-                  "group p-7 rounded-3xl card-glass card-glass-hover flex flex-col justify-between h-full relative overflow-hidden transition-all duration-300",
+                  "group p-4 rounded-3xl card-glass card-glass-hover flex flex-col justify-between h-full relative overflow-hidden transition-all duration-300",
                   cert.featured
                     ? "gradient-border glow-accent border-indigo-500/40 dark:border-indigo-400/40"
                     : ""
@@ -155,9 +169,22 @@ export function CertificationsSection() {
                   />
                 )}
 
+                {/* Certificate Image */}
+                {cert.image && (
+                  <div className="relative w-full aspect-[1.414/1] mb-4 rounded-xl overflow-hidden group/img border border-[var(--border)] shrink-0 z-10 bg-white/5">
+                    <Image
+                      src={cert.image}
+                      alt={cert.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover/img:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    />
+                  </div>
+                )}
+
                 {/* Top Section: Provider Logo + Optional Featured Badge */}
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
+                <div className="z-10 relative flex-1 flex flex-col">
+                  <div className="flex items-center justify-between gap-3 mb-4">
                     <ProviderBadge provider={cert.provider} logo={cert.logo} />
                     {cert.featured && (
                       <span
@@ -174,96 +201,23 @@ export function CertificationsSection() {
 
                   {/* Certification Title */}
                   <h3
-                    className="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors leading-snug"
+                    className="font-display font-bold text-base group-hover:text-accent transition-colors leading-snug"
                     style={{ color: "var(--text-primary)" }}
                   >
                     {cert.title}
                   </h3>
-
-                  {/* Issuing Organization & Date */}
-                  <div
-                    className="flex flex-wrap items-center gap-y-1.5 gap-x-4 text-xs mb-4"
-                    style={{ color: "var(--text-tertiary)" }}
-                  >
-                    <div
-                      className="flex items-center gap-1.5 font-medium"
-                      style={{ color: "var(--text-secondary)" }}
-                    >
-                      <Building2
-                        className="w-3.5 h-3.5 shrink-0"
-                        style={{ color: "var(--accent)" }}
-                      />
-                      <span>{cert.provider}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 shrink-0" />
-                      <span>{cert.issued}</span>
-                    </div>
-                  </div>
-
-                  {/* Credential ID if available */}
-                  {cert.credentialId && (
-                    <div
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono mb-5 max-w-full overflow-hidden text-ellipsis whitespace-nowrap"
-                      style={{
-                        background: "var(--surface-raised)",
-                        color: "var(--text-tertiary)",
-                      }}
-                    >
-                      <BadgeCheck className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                      <span className="truncate">ID: {cert.credentialId}</span>
-                    </div>
-                  )}
-
-                  {/* Skills Badges */}
-                  <div className="flex flex-wrap gap-1.5 my-4">
-                    {cert.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="tech-badge hover:scale-105 hover:shadow-sm transition-all duration-200 cursor-default"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                {/* Bottom Section: View Credential Button */}
-                <div
-                  className="pt-5 mt-4 flex items-center justify-between"
-                  style={{ borderTop: "1px solid var(--border)" }}
-                >
+                {/* Full Card Link */}
+                {cert.credentialUrl && cert.credentialUrl !== "#" && (
                   <a
-                    href={cert.credentialUrl || "#"}
-                    target={
-                      cert.credentialUrl && cert.credentialUrl !== "#"
-                        ? "_blank"
-                        : "_self"
-                    }
-                    rel={
-                      cert.credentialUrl && cert.credentialUrl !== "#"
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    onClick={(e) => {
-                      if (!cert.credentialUrl || cert.credentialUrl === "#") {
-                        e.preventDefault();
-                      }
-                    }}
-                    className="group/btn inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl transition-all duration-300 w-full justify-center"
-                    style={{
-                      background: cert.featured
-                        ? "var(--accent)"
-                        : "var(--surface-raised)",
-                      color: cert.featured ? "white" : "var(--text-primary)",
-                      border: cert.featured ? "none" : "1px solid var(--border)",
-                    }}
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute inset-0 z-20"
                     aria-label={`View credential for ${cert.title}`}
-                  >
-                    <span>View Credential</span>
-                    <ExternalLink className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
-                  </a>
-                </div>
+                  />
+                )}
               </motion.div>
             </ScrollReveal>
           ))}

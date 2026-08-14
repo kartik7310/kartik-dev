@@ -93,6 +93,7 @@ export interface Certification {
   issued: string;
   credentialId?: string;
   credentialUrl: string;
+  image?: string;
   skills: string[];
   featured?: boolean;
 }

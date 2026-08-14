@@ -32,7 +32,7 @@ export function ProjectsSection() {
         </ScrollReveal>
 
         {/* Featured projects — Large cards */}
-        <div className="grid lg:grid-cols-2 gap-6 mb-6">
+        <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-5 mb-6">
           {featured.map((project, i) => (
             <ScrollReveal key={project.id} delay={i * 0.1}>
               <motion.div
@@ -42,7 +42,7 @@ export function ProjectsSection() {
                 style={{ boxShadow: "var(--shadow-card)" }}
               >
                 {/* Image */}
-                <div className="relative h-52 overflow-hidden bg-gradient-to-br from-indigo-500/10 to-purple-500/10 shrink-0">
+                <div className="relative h-40 overflow-hidden bg-gradient-to-br from-indigo-500/10 to-purple-500/10 shrink-0">
                   {project.images.length > 0 ? (
                     <Image
                       src={project.images[0]}
@@ -82,21 +82,21 @@ export function ProjectsSection() {
                 </div>
 
                 {/* Content */}
-                <div className="p-6 flex flex-col flex-1">
+                <div className="p-5 flex flex-col flex-1">
                   <h3 className="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors" style={{ color: "var(--text-primary)" }}>
                     {project.title}
                   </h3>
-                  <p className="text-sm leading-relaxed mb-4 flex-1" style={{ color: "var(--text-secondary)" }}>
+                  <p className="text-sm leading-relaxed mb-4 flex-1 line-clamp-2" style={{ color: "var(--text-secondary)" }}>
                     {project.description}
                   </p>
 
                   {/* Tech */}
                   <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.tech.slice(0, 6).map((t) => (
+                    {project.tech.slice(0, 4).map((t) => (
                       <span key={t} className="tech-badge">{t}</span>
                     ))}
-                    {project.tech.length > 6 && (
-                      <span className="tech-badge">+{project.tech.length - 6}</span>
+                    {project.tech.length > 4 && (
+                      <span className="tech-badge">+{project.tech.length - 4}</span>
                     )}
                   </div>
 

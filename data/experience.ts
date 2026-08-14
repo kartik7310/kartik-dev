@@ -9,7 +9,7 @@ export const experiences: Experience[] = [
       "AreKiv Global builds scalable SaaS platforms and business applications, delivering modern web solutions across real estate, HR management, and e-commerce domains.",
 
     role: "Full Stack Developer Intern",
-    duration: "Jan 2026 — June 2026",
+    duration: "Jan 2026 — july 2026",
     location: "Remote",
     type: "internship",
 
