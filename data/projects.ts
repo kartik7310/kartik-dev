@@ -37,7 +37,7 @@ export const projects: Project[] = [
       "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/VoiceSaathi/Screenshot%202026-05-20%20211255.png",
       "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/VoiceSaathi/Screenshot%202026-05-20%20211146.png",
     ],
-    link: "https://prep-saathi.vercel.app/",
+    link: "https://voicesaathi.kartikdev.site/",
     github: "https://github.com/kartik7310/VoiceSaathi",
     featured: true,
     category: "ai",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
       "https://ik.imagekit.io/pnx8qq7nj/Project%20Images/Connexto/Connexto/Screenshot%202026-01-09%20214712.png?updatedAt=1767976104206"
 
     ],
-    link: "https://connexto.site",
+    link: "https://connexto.kartikdev.site",
     github: "https://github.com/kartik7310/Connexto",
     featured: true,
     category: "fullstack",

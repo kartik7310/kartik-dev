@@ -88,7 +88,7 @@ export function AboutSection() {
               {/* Photo */}
               <div className="relative w-72 h-80 sm:w-80 sm:h-96 rounded-3xl overflow-hidden card-glass">
                 <Image
-                  src="https://ik.imagekit.io/pnx8qq7nj/image.png?updatedAt=1767091159631"
+                  src="https://ik.imagekit.io/pnx8qq7nj/IMG-20261004-WA0001.jpg.jpeg"
                   alt="Kartik Lathiyan"
                   fill
                   className="object-cover object-top"
