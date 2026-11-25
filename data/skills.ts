@@ -60,19 +60,75 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "GenAI",
+    title: "GenAI/AgenticAI",
     slug: "genai",
     icon: "Sparkles",
     color: "violet",
     description: "AI & LLM tooling — building AI-powered features and RAG systems",
     skills: [
-      { name: "LangChain", slug: "langchain", level: "intermediate", projects: ["knowledgebase-rag"], description: "Orchestration framework for building LLM-powered applications and RAG pipelines." },
-      { name: "RAG", slug: "rag", level: "intermediate", projects: ["knowledgebase-rag"], description: "Retrieval-Augmented Generation — combining vector search with LLM generation for grounded responses." },
-      { name: "Vector Databases", slug: "vector-databases", level: "intermediate", projects: ["knowledgebase-rag"], description: "Semantic storage for embeddings enabling similarity search (Pinecone)." },
-      { name: "Groq", slug: "groq", level: "intermediate", projects: ["voicesaathi", "knowledgebase-rag"], description: "High-speed LLM inference API for real-time AI responses." },
-      { name: "Vapi AI", slug: "vapi-ai", level: "intermediate", projects: ["voicesaathi"], description: "Voice AI platform for real-time speech-to-text and text-to-speech in web applications." },
-      { name: "Google Gemini", slug: "google-gemini", level: "intermediate", projects: ["blogverse"], description: "Google's multimodal LLM used for content generation and grammar correction." },
-      { name: "Hugging Face", slug: "hugging-face", level: "intermediate", projects: ["knowledgebase-rag"], description: "Open-source ML platform for embedding models and model inference." },
+      {
+        name: "LangChain",
+        slug: "langchain",
+        level: "intermediate",
+        projects: ["knowledgebase-rag"],
+        description: "Framework for chaining LLM calls, prompt templates, and external tool integrations."
+      },
+      {
+        name: "LangGraph",
+        slug: "langgraph",
+        level: "intermediate",
+        projects: ["knowledgebase-rag", "trippilot-ai"],
+        description: "Stateful orchestration framework for building cyclic, multi-actor agentic workflows."
+      },
+      {
+        name: "Agentic Workflows",
+        slug: "agentic-workflows",
+        level: "intermediate",
+        projects: ["knowledgebase-rag", "trippilot-ai"],
+        description: "Autonomous AI systems capable of planning, tool calling, memory management, and self-correction."
+      },
+      {
+        name: "RAG",
+        slug: "rag",
+        level: "intermediate",
+        projects: ["knowledgebase-rag"],
+        description: "Retrieval-Augmented Generation — combining vector search with LLM generation for grounded responses."
+      },
+      {
+        name: "Vector Databases",
+        slug: "vector-databases",
+        level: "intermediate",
+        projects: ["knowledgebase-rag"],
+        description: "Semantic storage for embeddings enabling similarity search (Pinecone)."
+      },
+      {
+        name: "Groq",
+        slug: "groq",
+        level: "intermediate",
+        projects: ["voicesaathi", "knowledgebase-rag", "trippilot-ai"],
+        description: "High-speed LLM inference API for low-latency, real-time AI responses."
+      },
+      {
+        name: "Vapi AI",
+        slug: "vapi-ai",
+        level: "intermediate",
+        projects: ["voicesaathi"],
+        description: "Voice AI platform for real-time speech-to-text and text-to-speech in web applications."
+      },
+      {
+        name: "Google Gemini",
+        slug: "google-gemini",
+        level: "intermediate",
+        projects: ["blogverse"],
+        description: "Google's multimodal LLM used for content generation and grammar correction."
+      },
+      {
+        name: "Hugging Face",
+        slug: "hugging-face",
+        level: "intermediate",
+        projects: ["knowledgebase-rag"],
+        description: "Open-source ML platform for embedding models and model inference."
+      },
     ],
   },
   {
