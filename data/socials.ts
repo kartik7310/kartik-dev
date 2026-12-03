@@ -18,7 +18,7 @@ export const socials: Social[] = [
   },
 ];
 
-export const resumeUrl = "https://drive.google.com/file/d/1VYW_NXeYXdtgF9PX6KrwWw42cRkZ-fEf/view?usp=sharing";
+export const resumeUrl = "https://drive.google.com/file/d/1XjvjSK6_J0W8psiX4lPdD4CLDifFQNAd/view?usp=sharing";
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "#hero", sectionId: "hero" },
