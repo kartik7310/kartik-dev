@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { GraduationCap, Calendar } from "lucide-react";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { educations } from "@/data/education";
 
 export function EducationSection() {
@@ -12,25 +11,21 @@ export function EducationSection() {
   return (
     <section id="education" className="py-28" style={{ background: "var(--bg)" }}>
       <div className="section-container">
-        <ScrollReveal className="mb-16">
-          <p className="text-xs font-semibold tracking-[0.3em] uppercase mb-4" style={{ color: "var(--accent)" }}>
-            Journey
-          </p>
+        <div className="mb-8">
           <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
             Education
           </h2>
-        </ScrollReveal>
+        </div>
 
         <div className="relative">
           {/* Timeline line */}
           <div className="hidden lg:block absolute left-8 top-8 bottom-8 w-px" style={{ background: "var(--border)" }} />
 
           <div className="space-y-8">
-            {educations.map((edu, i) => (
-              <ScrollReveal key={edu.id} delay={i * 0.15}>
+            {educations.map((edu) => (
+              <div key={edu.id}>
                 <motion.div
                   onClick={() => router.push(`/education/${edu.slug}`)}
-                  whileHover={{ x: 4 }}
                   className="group lg:pl-20 relative cursor-pointer"
                 >
                   {/* Timeline dot */}
@@ -44,7 +39,7 @@ export function EducationSection() {
                     <GraduationCap className="w-4 h-4" style={{ color: "var(--accent)" }} />
                   </div>
 
-                  <div className="p-8 rounded-3xl card-glass card-glass-hover">
+                  <div className="p-8 rounded-sm card card-hover">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                       <div>
                         <h3 className="font-display font-bold text-xl group-hover:text-accent transition-colors" style={{ color: "var(--text-primary)" }}>
@@ -78,7 +73,7 @@ export function EducationSection() {
                     )}
                   </div>
                 </motion.div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </div>

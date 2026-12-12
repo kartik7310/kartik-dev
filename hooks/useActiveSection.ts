@@ -1,33 +1,36 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 
-export function useActiveSection(sectionIds: string[], offset: number = 100) {
-  const [activeSection, setActiveSection] = useState<string>("");
-  const observer = useRef<IntersectionObserver | null>(null);
+export function useActiveSection(sectionIds: readonly string[], offset: number, enabled: boolean) {
+  const [activeSection, setActiveSection] = useState(sectionIds[0]);
 
   useEffect(() => {
-    observer.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: `-${offset}px 0px -50% 0px`,
-        threshold: 0,
-      }
-    );
+    if (!enabled) return;
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.current?.observe(element);
-    });
+    let frame = 0;
+    const sections = sectionIds.map((id) => document.getElementById(id)).reverse();
 
-    return () => observer.current?.disconnect();
-  }, [sectionIds, offset]);
+    function update() {
+      frame = 0;
+      const active = sections.find((section) => section && section.getBoundingClientRect().top <= offset);
+      setActiveSection(active?.id ?? sectionIds[0]);
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [sectionIds, offset, enabled]);
 
   return activeSection;
 }

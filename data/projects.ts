@@ -508,4 +508,44 @@ export const projects: Project[] = [
     architecture:
       "Node.js/Express REST API, MongoDB with Mongoose ODM, Razorpay for payments, Cloudinary for media, JWT in HTTP-only cookies for auth.",
   },
+  {
+    id: 10,
+    slug: "trippilot-ai",
+    title: "TripPilot AI",
+    description:
+      "A travel planner that researches flights, hotels, and weather, then drafts an itinerary you can approve or revise.",
+    fullDescription: [
+      "I built TripPilot around a LangGraph workflow. It sends each request to the specialists it needs, so a question about the weather can skip the itinerary step.",
+      "The flight, hotel, and weather agents use MCP to look up information through AviationStack, Tavily, and OpenWeatherMap. Budget and itinerary steps turn the findings into a day-by-day draft.",
+      "The workflow pauses for review before producing the final plan. Follow-up questions can reuse trip details already in the session. The planner is available through a Streamlit interface and a terminal CLI.",
+    ],
+    tech: ["Python", "LangGraph", "MCP", "Streamlit", "PostgreSQL", "Groq"],
+    images: [],
+    github: "https://github.com/kartik7310/TripPilot-AI",
+    featured: true,
+    category: "ai",
+    status: "completed",
+    architecture:
+      "A LangGraph supervisor routes requests to specialist nodes. The graph pauses for user approval and checkpoints trip state in Neon PostgreSQL when configured, with an in-memory fallback.",
+  },
+  {
+    id: 11,
+    slug: "agentic-rag",
+    title: "Agentic RAG for IT Support",
+    description:
+      "An IT support assistant that checks internal runbooks first and searches the web when those documents don't answer the question.",
+    fullDescription: [
+      "I built a retrieval-augmented generation workflow that pulls relevant passages from a Pinecone index using Jina AI embeddings. It checks whether the passages provide enough evidence before drafting an answer.",
+      "When internal evidence is weak, the workflow searches the web using Tavily and evaluates those results too. If neither source is sufficient, it can rewrite the search query and retry within a set limit.",
+      "The FastAPI service streams answers and progress updates to a Streamlit interface. The interface shows citations, and a SQLite audit log records routing decisions and sources.",
+    ],
+    tech: ["Python", "LangGraph", "FastAPI", "Pinecone", "Streamlit", "Jina AI", "Tavily", "SQLite", "Groq"],
+    images: [],
+    github: "https://github.com/kartik7310/Agentic-Rag",
+    featured: true,
+    category: "ai",
+    status: "completed",
+    architecture:
+      "FastAPI exposes chat and document ingestion endpoints. LangGraph manages retrieval, evidence checks, and retries, while Server-Sent Events report progress to the Streamlit client.",
+  },
 ];

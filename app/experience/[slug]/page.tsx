@@ -27,18 +27,15 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
   const next = idx < experiences.length - 1 ? experiences[idx + 1] : null;
 
   return (
-    <div className="min-h-screen pt-24 pb-20" style={{ background: "var(--bg)" }}>
+    <div className="min-h-screen pb-16" style={{ background: "var(--bg)" }}>
       {/* Hero banner */}
-      <div className="relative overflow-hidden py-20 mb-16"
-        style={{ background: "linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg) 100%)" }}>
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 60% 80% at 50% 0%, var(--accent-dim), transparent)" }} />
+      <div className="detail-heading mb-10 py-10 sm:py-14">
         <div className="section-container relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm mb-8 hover:text-accent transition-colors"
+          <a href={`/#experience`} className="inline-flex items-center gap-2 text-sm mb-8 hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
             <ArrowLeft className="w-4 h-4" />
-            Back to Portfolio
-          </Link>
+            Back to portfolio
+          </a>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-4 capitalize"
             style={{ background: "var(--accent-dim)", color: "var(--accent)" }}>
             <Briefcase className="w-3 h-3" />
@@ -86,7 +83,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
         {exp.architecture && (
           <section className="mb-12">
             <h2 className="font-display text-2xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>Architecture</h2>
-            <div className="p-6 rounded-2xl" style={{ background: "var(--surface-raised)", border: "1px solid var(--border)" }}>
+            <div className="p-6 rounded-sm" style={{ background: "var(--surface-raised)", border: "1px solid var(--border)" }}>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{exp.architecture}</p>
             </div>
           </section>
@@ -98,7 +95,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
             <h2 className="font-display text-2xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>Key Achievements</h2>
             <div className="grid gap-3">
               {exp.achievements.map((a, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 rounded-xl"
+                <div key={i} className="flex items-start gap-3 p-4 rounded-sm"
                   style={{ background: "var(--accent-dim)", border: "1px solid rgba(99,102,241,0.15)" }}>
                   <span className="text-lg">🏆</span>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>{a}</p>
@@ -122,7 +119,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
         <div className="flex justify-between pt-8" style={{ borderTop: "1px solid var(--border)" }}>
           {prev ? (
             <Link href={`/experience/${prev.slug}`}
-              className="flex items-center gap-2 text-sm hover:text-accent transition-colors"
+              className="flex items-center gap-2 text-sm hover:underline transition-colors"
               style={{ color: "var(--text-secondary)" }}>
               <ArrowLeft className="w-4 h-4" />
               <span>Previous</span>
@@ -130,7 +127,7 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
           ) : <div />}
           {next ? (
             <Link href={`/experience/${next.slug}`}
-              className="flex items-center gap-2 text-sm hover:text-accent transition-colors"
+              className="flex items-center gap-2 text-sm hover:underline transition-colors"
               style={{ color: "var(--text-secondary)" }}>
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />

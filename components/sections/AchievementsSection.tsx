@@ -6,7 +6,6 @@ import {
   Globe, Rocket, Server, Sparkles, GraduationCap, Briefcase, Network
 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/SocialIcons";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { achievements } from "@/data/achievements";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -34,31 +33,26 @@ export function AchievementsSection() {
   return (
     <section id="achievements" className="py-28" style={{ background: "var(--bg)" }}>
       <div className="section-container">
-        <ScrollReveal className="mb-16">
-          <p className="text-xs font-semibold tracking-[0.3em] uppercase mb-4" style={{ color: "var(--accent)" }}>
-            Recognition
-          </p>
+        <div className="mb-8">
           <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
             Achievements
           </h2>
-        </ScrollReveal>
+        </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {achievements.map((achievement, i) => {
+          {achievements.map((achievement) => {
             const Icon = iconMap[achievement.icon] ?? Sparkles;
             const colors = categoryColor[achievement.category] ?? categoryColor.award;
 
             return (
-              <ScrollReveal key={achievement.id} delay={i * 0.08}>
+              <div key={achievement.id}>
                 <motion.div
                   onClick={() => router.push(`/achievements/${achievement.slug}`)}
-                  whileHover={{ y: -4, scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group p-6 rounded-2xl card-glass cursor-pointer h-full flex flex-col transition-all duration-300"
+                  className="group p-6 rounded-sm card cursor-pointer h-full flex flex-col transition-all duration-300"
                 >
                   {/* Icon */}
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 shrink-0"
+                    className="w-10 h-10 rounded-sm flex items-center justify-center mb-4 shrink-0"
                     style={{ background: colors.bg }}
                   >
                     <Icon className="w-5 h-5" style={{ color: colors.text }} />
@@ -88,7 +82,7 @@ export function AchievementsSection() {
                     </p>
                   )}
                 </motion.div>
-              </ScrollReveal>
+              </div>
             );
           })}
         </div>

@@ -23,16 +23,13 @@ export default async function AchievementPage({ params }: { params: Promise<{ sl
   if (!achievement) notFound();
 
   return (
-    <div className="min-h-screen pt-24 pb-20" style={{ background: "var(--bg)" }}>
+    <div className="min-h-screen pb-16" style={{ background: "var(--bg)" }}>
       {/* Hero */}
-      <div className="relative overflow-hidden py-20 mb-16"
-        style={{ background: "linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg) 100%)" }}>
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 60% 80% at 50% 0%, var(--accent-dim), transparent)" }} />
+      <div className="detail-heading mb-10 py-10 sm:py-14">
         <div className="section-container relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm mb-8 hover:text-accent transition-colors"
+          <Link href="/" className="inline-flex items-center gap-2 text-sm mb-8 hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
-            <ArrowLeft className="w-4 h-4" /> Back to Portfolio
+            <ArrowLeft className="w-4 h-4" /> Back to portfolio
           </Link>
           <span className="text-xs font-semibold tracking-wider uppercase mb-4 block capitalize" style={{ color: "var(--accent)" }}>
             {achievement.category}
@@ -59,9 +56,9 @@ export default async function AchievementPage({ params }: { params: Promise<{ sl
         )}
 
         <div className="pt-8" style={{ borderTop: "1px solid var(--border)" }}>
-          <Link href="/" className="flex items-center gap-2 text-sm hover:text-accent transition-colors"
+          <Link href="/" className="flex items-center gap-2 text-sm hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
-            <ArrowLeft className="w-4 h-4" /> Back to Portfolio
+            <ArrowLeft className="w-4 h-4" /> Back to portfolio
           </Link>
         </div>
       </div>
