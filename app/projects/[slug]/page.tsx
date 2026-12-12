@@ -33,18 +33,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     .slice(0, 2);
 
   return (
-    <div className="min-h-screen pt-24 pb-20" style={{ background: "var(--bg)" }}>
+    <div className="min-h-screen pb-16" style={{ background: "var(--bg)" }}>
       {/* Hero */}
-      <div className="relative overflow-hidden py-20 mb-16"
-        style={{ background: "linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg) 100%)" }}>
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 60% 80% at 50% 0%, var(--accent-dim), transparent)" }} />
+      <div className="detail-heading mb-10 py-10 sm:py-14">
         <div className="section-container relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm mb-8 hover:text-accent transition-colors"
+          <a href={`/#projects`} className="inline-flex items-center gap-2 text-sm mb-8 hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
             <ArrowLeft className="w-4 h-4" />
             Back to Projects
-          </Link>
+          </a>
 
           <div className="flex flex-wrap gap-2 mb-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold capitalize"
@@ -91,7 +88,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="section-container mb-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {project.images.slice(0, 6).map((img, i) => (
-              <div key={i} className="relative aspect-video rounded-2xl overflow-hidden"
+              <div key={i} className="relative aspect-video rounded-sm overflow-hidden"
                 style={{ border: "1px solid var(--border)" }}>
                 <Image src={img} alt={`${project.title} screenshot ${i + 1}`} fill
                   className="object-cover object-top hover:scale-105 transition-transform duration-500"
@@ -117,7 +114,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.architecture && (
           <section className="mb-12">
             <h2 className="font-display text-2xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>Architecture</h2>
-            <div className="p-6 rounded-2xl" style={{ background: "var(--surface-raised)", border: "1px solid var(--border)" }}>
+            <div className="p-6 rounded-sm" style={{ background: "var(--surface-raised)", border: "1px solid var(--border)" }}>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{project.architecture}</p>
             </div>
           </section>
@@ -129,7 +126,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2 className="font-display text-2xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>Engineering Challenges</h2>
             <div className="space-y-3">
               {project.challenges.map((c, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 rounded-xl"
+                <div key={i} className="flex items-start gap-3 p-4 rounded-sm"
                   style={{ background: "rgba(239,68,68,0.04)", border: "1px solid rgba(239,68,68,0.1)" }}>
                   <span className="text-base shrink-0">⚡</span>
                   <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{c}</p>
@@ -171,7 +168,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="grid sm:grid-cols-2 gap-4">
               {related.map((rel) => (
                 <Link key={rel.slug} href={`/projects/${rel.slug}`}
-                  className="p-5 rounded-2xl card-glass card-glass-hover block">
+                  className="p-5 rounded-sm card card-hover block">
                   <h3 className="font-display font-semibold text-sm mb-2" style={{ color: "var(--text-primary)" }}>{rel.title}</h3>
                   <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{rel.description.slice(0, 80)}...</p>
                 </Link>
@@ -184,14 +181,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="flex justify-between pt-8" style={{ borderTop: "1px solid var(--border)" }}>
           {prev ? (
             <Link href={`/projects/${prev.slug}`}
-              className="flex items-center gap-2 text-sm hover:text-accent transition-colors"
+              className="flex items-center gap-2 text-sm hover:underline transition-colors"
               style={{ color: "var(--text-secondary)" }}>
               <ArrowLeft className="w-4 h-4" /><span>Previous Project</span>
             </Link>
           ) : <div />}
           {next ? (
             <Link href={`/projects/${next.slug}`}
-              className="flex items-center gap-2 text-sm hover:text-accent transition-colors"
+              className="flex items-center gap-2 text-sm hover:underline transition-colors"
               style={{ color: "var(--text-secondary)" }}>
               <span>Next Project</span><ArrowRight className="w-4 h-4" />
             </Link>

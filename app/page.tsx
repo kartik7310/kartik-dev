@@ -10,17 +10,17 @@ import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function Home() {
   return (
-    <>
+    <div className="portfolio-home">
       <HeroSection />
       <AboutSection />
-      <ExperienceSection />
       <ProjectsSection />
-      <CertificationsSection />
-      <EducationSection />
+      <ExperienceSection />
       <SkillsSection />
+      <EducationSection />
+      <CertificationsSection />
       <AchievementsSection />
       <ContactSection />
-    </>
+    </div>
   );
 }
 

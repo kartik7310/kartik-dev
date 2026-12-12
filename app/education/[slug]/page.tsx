@@ -23,16 +23,13 @@ export default async function EducationPage({ params }: { params: Promise<{ slug
   if (!edu) notFound();
 
   return (
-    <div className="min-h-screen pt-24 pb-20" style={{ background: "var(--bg)" }}>
+    <div className="min-h-screen pb-16" style={{ background: "var(--bg)" }}>
       {/* Hero */}
-      <div className="relative overflow-hidden py-20 mb-16"
-        style={{ background: "linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg) 100%)" }}>
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 60% 80% at 50% 0%, var(--accent-dim), transparent)" }} />
+      <div className="detail-heading mb-10 py-10 sm:py-14">
         <div className="section-container relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm mb-8 hover:text-accent transition-colors"
+          <Link href="/" className="inline-flex items-center gap-2 text-sm mb-8 hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
-            <ArrowLeft className="w-4 h-4" /> Back to Portfolio
+            <ArrowLeft className="w-4 h-4" /> Back to portfolio
           </Link>
           <div className="flex items-center gap-2 mb-4">
             <GraduationCap className="w-5 h-5" style={{ color: "var(--accent)" }} />
@@ -61,7 +58,7 @@ export default async function EducationPage({ params }: { params: Promise<{ slug
             <h2 className="font-display text-2xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>Coursework</h2>
             <div className="grid sm:grid-cols-2 gap-3">
               {edu.coursework.map((c) => (
-                <div key={c} className="flex items-center gap-3 p-4 rounded-xl"
+                <div key={c} className="flex items-center gap-3 p-4 rounded-sm"
                   style={{ background: "var(--surface-raised)", border: "1px solid var(--border)" }}>
                   <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "var(--accent)" }} />
                   <span className="text-sm" style={{ color: "var(--text-secondary)" }}>{c}</span>
@@ -76,7 +73,7 @@ export default async function EducationPage({ params }: { params: Promise<{ slug
             <h2 className="font-display text-2xl font-bold mb-6" style={{ color: "var(--text-primary)" }}>Highlights</h2>
             <div className="space-y-3">
               {edu.achievements.map((a, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 rounded-xl"
+                <div key={i} className="flex items-start gap-3 p-4 rounded-sm"
                   style={{ background: "var(--accent-dim)", border: "1px solid rgba(99,102,241,0.15)" }}>
                   <span>🏅</span>
                   <p className="text-sm" style={{ color: "var(--text-secondary)" }}>{a}</p>
@@ -87,9 +84,9 @@ export default async function EducationPage({ params }: { params: Promise<{ slug
         )}
 
         <div className="pt-8" style={{ borderTop: "1px solid var(--border)" }}>
-          <Link href="/" className="flex items-center gap-2 text-sm hover:text-accent transition-colors"
+          <Link href="/" className="flex items-center gap-2 text-sm hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
-            <ArrowLeft className="w-4 h-4" /> Back to Portfolio
+            <ArrowLeft className="w-4 h-4" /> Back to portfolio
           </Link>
         </div>
       </div>

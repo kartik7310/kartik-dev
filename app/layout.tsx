@@ -1,20 +1,15 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
-  title: "Kartik Lathiyan — Full Stack Developer | Backend Engineer",
+  title: "Kartik Lathiyan | Full-stack developer",
   description:
-    "Portfolio of Kartik Lathiyan — a passionate Full Stack Developer specializing in Node.js, Express, PostgreSQL, Redis, Docker, AWS, and modern frontend with React and Next.js. Building scalable backend systems and production-ready software.",
+    "Projects and internship experience in web development, with a focus on Node.js APIs and React.",
   keywords: [
     "Kartik Lathiyan",
     "Full Stack Developer",
@@ -36,9 +31,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://kartiklathiyan.dev",
-    title: "Kartik Lathiyan — Full Stack Developer | Backend Engineer",
+    title: "Kartik Lathiyan | Full-stack developer",
     description:
-      "Building scalable backend systems, modern web applications, and production-ready software.",
+      "Projects and internship experience in web development, with a focus on Node.js APIs and React.",
     siteName: "Kartik Lathiyan Portfolio",
     images: [
       {
@@ -51,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kartik Lathiyan — Full Stack Developer | Backend Engineer",
+    title: "Kartik Lathiyan | Full-stack developer",
     description:
-      "Building scalable backend systems, modern web applications, and production-ready software.",
+      "Projects and internship experience in web development, with a focus on Node.js APIs and React.",
     images: ["https://ik.imagekit.io/pnx8qq7nj/image.png"],
   },
   robots: {
@@ -76,9 +71,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <ThemeProvider>
-          <div className="relative min-h-screen">
+          <div className="site-shell relative min-h-screen">
             <Navbar />
             <main>{children}</main>
             <Footer />

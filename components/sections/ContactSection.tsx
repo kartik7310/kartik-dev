@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, CheckCircle2, Send } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { resumeUrl } from "@/data/socials";
 import { FileText } from "lucide-react";
 
@@ -59,37 +58,19 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-28" style={{ background: "var(--bg-secondary)" }}>
       <div className="section-container">
-        <ScrollReveal className="text-center mb-16">
-          <p className="text-xs font-semibold tracking-[0.3em] uppercase mb-4" style={{ color: "var(--accent)" }}>
-            Get In Touch
-          </p>
+        <div className="mb-8">
           <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight mb-4" style={{ color: "var(--text-primary)" }}>
-            Let&apos;s Work Together
+            Contact
           </h2>
-          <p className="text-base max-w-xl mx-auto" style={{ color: "var(--text-secondary)" }}>
-            Available for full-time roles, internships, and freelance projects. I respond within 24 hours.
+          <p className="text-base max-w-xl" style={{ color: "var(--text-secondary)" }}>
+            For roles, freelance work, or questions about a project, email me or use the form below.
           </p>
-        </ScrollReveal>
+        </div>
 
         <div className="grid lg:grid-cols-5 gap-8 items-start max-w-5xl mx-auto">
           {/* Left — Info */}
-          <ScrollReveal direction="right" className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-6">
             {/* Availability card */}
-            <div className="p-6 rounded-2xl card-glass">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-                </span>
-                <span className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-                  Available for Opportunities
-                </span>
-              </div>
-              <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-                Open to full-time roles, internships, and freelance projects in backend engineering and full-stack development.
-              </p>
-            </div>
-
             {/* Contact details */}
             {[
               { icon: Mail, label: "Email", value: "lathiyankartik@gmail.com", href: "mailto:lathiyankartik@gmail.com" },
@@ -97,8 +78,8 @@ export function ContactSection() {
               { icon: LinkedinIcon, label: "LinkedIn", value: "kartik-lathiyan", href: "https://www.linkedin.com/in/kartik-lathiyan-665b712a1/" },
               { icon: MapPin, label: "Location", value: "India", href: undefined },
             ].map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="flex items-center gap-4 p-4 rounded-xl card-glass">
-                <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--accent-dim)" }}>
+              <div key={label} className="flex items-center gap-4 p-4 rounded-sm card">
+                <div className="w-9 h-9 rounded-sm flex items-center justify-center shrink-0" style={{ background: "var(--accent-dim)" }}>
                   <Icon className="w-4 h-4" style={{ color: "var(--accent)" }} />
                 </div>
                 <div>
@@ -130,11 +111,11 @@ export function ContactSection() {
               <FileText className="w-4 h-4" />
               Download Resume
             </a>
-          </ScrollReveal>
+          </div>
 
           {/* Right — Form */}
-          <ScrollReveal direction="left" className="lg:col-span-3">
-            <div className="p-8 rounded-3xl card-glass">
+          <div className="lg:col-span-3">
+            <div className="p-8 rounded-sm card">
               <AnimatePresence mode="wait">
                 {status === "success" ? (
                   <motion.div
@@ -178,7 +159,7 @@ export function ContactSection() {
                           value={form.name}
                           onChange={handleChange}
                           placeholder="John Doe"
-                          className="w-full px-4 py-3 rounded-xl text-sm transition-all outline-none"
+                          className="w-full px-4 py-3 rounded-sm text-sm transition-all outline-none"
                           style={{
                             background: "var(--surface-raised)",
                             border: "1px solid var(--border)",
@@ -198,7 +179,7 @@ export function ContactSection() {
                           value={form.email}
                           onChange={handleChange}
                           placeholder="john@example.com"
-                          className="w-full px-4 py-3 rounded-xl text-sm transition-all outline-none"
+                          className="w-full px-4 py-3 rounded-sm text-sm transition-all outline-none"
                           style={{
                             background: "var(--surface-raised)",
                             border: "1px solid var(--border)",
@@ -220,7 +201,7 @@ export function ContactSection() {
                         value={form.subject}
                         onChange={handleChange}
                         placeholder="Job opportunity / Freelance project / Just saying hi"
-                        className="w-full px-4 py-3 rounded-xl text-sm transition-all outline-none"
+                        className="w-full px-4 py-3 rounded-sm text-sm transition-all outline-none"
                         style={{
                           background: "var(--surface-raised)",
                           border: "1px solid var(--border)",
@@ -241,7 +222,7 @@ export function ContactSection() {
                         onChange={handleChange}
                         rows={5}
                         placeholder="Tell me about your project or opportunity..."
-                        className="w-full px-4 py-3 rounded-xl text-sm transition-all outline-none resize-none"
+                        className="w-full px-4 py-3 rounded-sm text-sm transition-all outline-none resize-none"
                         style={{
                           background: "var(--surface-raised)",
                           border: "1px solid var(--border)",
@@ -253,7 +234,7 @@ export function ContactSection() {
                     </div>
 
                     {status === "error" && (
-                      <div className="p-3 rounded-lg text-xs" style={{ background: "rgba(239,68,68,0.1)", color: "#ef4444" }}>
+                      <div className="p-3 rounded-sm text-xs" style={{ background: "rgba(239,68,68,0.1)", color: "#ef4444" }}>
                         {error}
                       </div>
                     )}
@@ -261,8 +242,6 @@ export function ContactSection() {
                     <motion.button
                       type="submit"
                       disabled={status === "submitting"}
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.99 }}
                       className="btn-primary w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {status === "submitting" ? (
@@ -284,7 +263,7 @@ export function ContactSection() {
                 )}
               </AnimatePresence>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>
