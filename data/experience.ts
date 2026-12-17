@@ -4,12 +4,12 @@ export const experiences: Experience[] = [
   {
     id: 1,
     slug: "arekiv-global",
-    company: "AreKiv Global",
+    company: "AreKiv Global Research Platforms Pvt. Ltd.",
     companyDescription:
       "AreKiv Global builds scalable SaaS platforms and business applications, delivering modern web solutions across real estate, HR management, and e-commerce domains.",
 
     role: "Full Stack Developer Intern",
-    duration: "Jan–Jul 2026",
+    duration: "January 2026 – July 2026",
     location: "Remote",
     type: "internship",
 
@@ -28,7 +28,7 @@ export const experiences: Experience[] = [
     ],
 
     tech: [
-      "Typescript",
+      "TypeScript",
       "Node.js",
       "Express.js",
       "Next.js",

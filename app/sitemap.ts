@@ -5,7 +5,7 @@ import { educations } from "@/data/education";
 import { skillCategories } from "@/data/skills";
 import { achievements } from "@/data/achievements";
 
-const BASE_URL = "https://kartiklathiyan.dev";
+const BASE_URL = "https://kartikdev.site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const allSkills = skillCategories.flatMap((cat) => cat.skills);

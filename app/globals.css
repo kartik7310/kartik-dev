@@ -244,3 +244,29 @@ a.tech-badge:hover { border-color: var(--accent); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.portfolio-chat {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  width: min(28rem, calc(100vw - 2.5rem));
+  height: min(35rem, calc(100dvh - 2.5rem));
+  max-height: none;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.portfolio-chat::backdrop { background: rgb(0 0 0 / .33); }
+
+@media (width < 48rem) {
+  .portfolio-chat {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: min(42rem, calc(100dvh - max(1rem, env(safe-area-inset-top, 0px))));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: .85rem .85rem 0 0;
+  }
+}

@@ -37,11 +37,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {/* Hero */}
       <div className="detail-heading mb-10 py-10 sm:py-14">
         <div className="section-container relative z-10">
-          <a href={`/#projects`} className="inline-flex items-center gap-2 text-sm mb-8 hover:underline transition-colors"
+          <Link href={`/#work`} className="flex w-fit items-center gap-2 text-sm mb-8 hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
             <ArrowLeft className="w-4 h-4" />
             Back to Projects
-          </a>
+          </Link>
 
           <div className="flex flex-wrap gap-2 mb-4">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold capitalize"
@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold capitalize"
               style={{
                 background: project.status === "live" ? "rgba(16,185,129,0.1)" : "rgba(99,102,241,0.1)",
-                color: project.status === "live" ? "#10b981" : "var(--accent)",
+                color: project.status === "live" ? "var(--live)" : "var(--accent)",
               }}
             >
               {project.status}

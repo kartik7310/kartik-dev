@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Portfolio chatbot
+
+Set `GROQ_API_KEY` in `.env.local` before starting the development server. Add the same server-side variable in the hosting environment to enable chat on the deployed site. The `Ask AI` button opens the chat on both desktop and mobile.
+
+The server sends the visitor's question and a small set of relevant public portfolio records to Groq for topic routing and record selection. Chat replies display only records from the server-side catalog. Update the portfolio data to keep answers current.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
