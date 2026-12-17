@@ -31,11 +31,11 @@ export default async function ExperiencePage({ params }: { params: Promise<{ slu
       {/* Hero banner */}
       <div className="detail-heading mb-10 py-10 sm:py-14">
         <div className="section-container relative z-10">
-          <a href={`/#experience`} className="inline-flex items-center gap-2 text-sm mb-8 hover:underline transition-colors"
+          <Link href={`/#experience`} className="flex w-fit items-center gap-2 text-sm mb-8 hover:underline transition-colors"
             style={{ color: "var(--text-secondary)" }}>
             <ArrowLeft className="w-4 h-4" />
-            Back to portfolio
-          </a>
+            Back to Experience
+          </Link>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-4 capitalize"
             style={{ background: "var(--accent-dim)", color: "var(--accent)" }}>
             <Briefcase className="w-3 h-3" />

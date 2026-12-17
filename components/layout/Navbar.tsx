@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { Briefcase, FolderOpen, House, Mail, UserRound } from "lucide-react";
+
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { resumeUrl } from "@/data/socials";
 
@@ -37,13 +38,14 @@ export function Navbar() {
       <header className="site-header sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]">
         <div className="section-container flex items-center justify-between gap-3 py-3">
           <a href={pathname === "/" ? "#hero" : "/"} className="font-display text-xl">Kartik Lathiyan</a>
-          <div className="flex items-center gap-5 text-sm">
+          <div className="flex items-center gap-2 text-sm md:gap-5">
             <nav aria-label="Main navigation" className="hidden items-center gap-5 text-[var(--text-secondary)] md:flex">
               {tabs.slice(1).map(({ id, label }) => (
                 <a key={id} href={`/#${id}`} className="hover:underline">{label}</a>
               ))}
               <a className="hover:underline" href={resumeUrl}>Résumé</a>
             </nav>
+       
             <ThemeToggle />
           </div>
         </div>

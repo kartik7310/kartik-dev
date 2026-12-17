@@ -43,7 +43,7 @@ export const projects: Project[] = [
     category: "ai",
     status: "live",
     challenges: [
-      "Achieving real-time audio latency below 300ms for natural conversation flow",
+      "Reducing voice round-trip latency from 4–5 seconds to about 2 seconds",
       "Designing dynamic prompt engineering so Groq generates role-specific questions",
       "Handling concurrent interview sessions without resource contention in Supabase",
     ],
@@ -58,11 +58,12 @@ export const projects: Project[] = [
   {
     id: 2,
     slug: "connexto",
-    title: "Connexto — Real-Time Communication Platform",
+    title: "Connexto — Real-Time Social & Subscription Platform",
     description:
       "A full-stack professional networking platform where users can build connections, chat in real time, publish blogs, and unlock premium features through subscription-based memberships.",
 
     fullDescription: [
+      "I reduced API latency from about 420ms to 105ms.",
       "Designed and developed a full-stack professional networking platform inspired by modern social platforms, enabling users to connect, communicate, and share knowledge through blogs.",
 
       "Implemented secure authentication using Email/Password, Google OAuth, JWT Authentication, Refresh Tokens, Email Verification, Forgot Password, Reset Password, and protected routes.",
@@ -146,6 +147,25 @@ export const projects: Project[] = [
     ],
     architecture:
       "React SPA frontend, Node.js/Express REST API backend, MongoDB for document storage with Aggregation Pipelines, Redis for caching and pub/sub, Socket.io for WebSocket layer, Stripe for payments, AWS S3 + CloudFront for media delivery.",
+  },
+  {
+    id: 12,
+    slug: "producthub",
+    title: "ProductHub — E-commerce Backend",
+    description: "A NestJS backend for inventory, orders and Stripe payments.",
+    fullDescription: [
+      "ProductHub uses a modular monolith so inventory, checkout and access control can share a deployment while keeping their responsibilities separate.",
+      "The checkout flow uses atomic transactions to prevent overselling when customers compete for the same stock. Role-based access control limits which operations each user can perform.",
+      "Swagger exposes the OpenAPI specification so developers can inspect the API and test requests."
+    ],
+    architecture: "NestJS modules handle API requests. Prisma manages PostgreSQL data and transactions, and Stripe handles payment processing.",
+    challenges: ["Preventing concurrent orders from claiming the same inventory.", "Enforcing permissions across protected endpoints."],
+    tech: ["NestJS", "TypeScript", "PostgreSQL", "Prisma", "Stripe", "OpenAPI"],
+    images: [],
+    github: "https://github.com/kartik7310/ProductHub",
+    category: "backend",
+    status: "completed",
+    featured: true,
   },
   {
     id: 3,
@@ -531,7 +551,7 @@ export const projects: Project[] = [
   {
     id: 11,
     slug: "agentic-rag",
-    title: "Agentic RAG for IT Support",
+    title: "Enterprise IT Support Copilot",
     description:
       "An IT support assistant that checks internal runbooks first and searches the web when those documents don't answer the question.",
     fullDescription: [
